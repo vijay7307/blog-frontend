@@ -2,11 +2,11 @@ import axios from 'axios'
 import { readStoredAuth } from '@/utils/auth'
 
 const api = axios.create({
-  baseURL: 'http://localhost:5000/api',
-  headers: {
-    'Content-Type': 'application/json',
-  },
-})
+    baseURL: "https://blog-backend-8xsj.onrender.com/api",
+    headers: {
+        "Content-Type": "application/json",
+    },
+});
 
 api.interceptors.request.use((config) => {
   const { token } = readStoredAuth()
