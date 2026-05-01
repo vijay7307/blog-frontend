@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg: #f4efe6;
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-strong: rgba(255, 255, 255, 0.94);
+  --paper: #fffdf9;
+  --ink: #17120e;
+  --muted: #5d534c;
+  --line: rgba(23, 18, 14, 0.09);
+  --accent: #c25a3c;
+  --accent-dark: #8f3d28;
+  --accent-soft: rgba(194, 90, 60, 0.14);
+  --accent-olive: #435447;
+  --gold: #d7a348;
+  --shadow-soft: 0 24px 80px rgba(23, 18, 14, 0.08);
+  --shadow-strong: 0 28px 80px rgba(23, 18, 14, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(214, 163, 72, 0.22), transparent 34%),
+    radial-gradient(circle at 86% 16%, rgba(67, 84, 71, 0.16), transparent 28%),
+    linear-gradient(180deg, #fbf8f1 0%, #f4efe6 48%, #ede7db 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.52) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.52) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  color: var(--ink);
+  background: rgba(194, 90, 60, 0.22);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(12px, -18px, 0) rotate(-2deg);
+  }
+  66% {
+    transform: translate3d(-10px, 10px, 0) rotate(2deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@layer components {
+  .font-editorial {
+    font-family: 'Instrument Serif', serif;
+  }
+
+  .glass-panel {
+    @apply rounded-[32px] border border-white/60 bg-white/55 backdrop-blur-2xl;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .paper-panel {
+    @apply rounded-[32px] border backdrop-blur-xl;
+    border-color: var(--line);
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: var(--shadow-strong);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-semibold transition duration-300;
+    background: linear-gradient(135deg, var(--accent) 0%, #d78657 100%);
+    color: white;
+    box-shadow: 0 18px 44px rgba(194, 90, 60, 0.24);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 22px 54px rgba(194, 90, 60, 0.28);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border px-5 py-3 font-semibold transition duration-300;
+    border-color: var(--line);
+    background: rgba(255, 255, 255, 0.68);
+  }
+
+  .btn-secondary:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.9);
+  }
+
+  .badge-chip {
+    @apply inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs uppercase tracking-[0.24em];
+    border-color: rgba(23, 18, 14, 0.08);
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--accent-olive);
+  }
+
+  .input-shell {
+    @apply flex flex-col gap-2;
+  }
+
+  .input-field {
+    @apply w-full rounded-3xl border border-black/10 bg-white/80 px-4 py-3 text-[15px] text-[#17120e] outline-none transition duration-300 placeholder:text-[#8f8178] focus:border-[#c25a3c]/50 focus:ring-4 focus:ring-[#c25a3c]/10;
+  }
+
+  .textarea-field {
+    @apply min-h-[220px] w-full resize-y rounded-[28px] border border-black/10 bg-white/80 px-4 py-3 text-[15px] text-[#17120e] outline-none transition duration-300 placeholder:text-[#8f8178] focus:border-[#c25a3c]/50 focus:ring-4 focus:ring-[#c25a3c]/10;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-drift {
+    animation: drift 12s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 6s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    background-size: 200% 100%;
+    animation: shimmer 2.1s linear infinite;
+  }
+}
